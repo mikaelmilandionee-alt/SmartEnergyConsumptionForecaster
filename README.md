@@ -20,3 +20,9 @@ An end-to-end machine learning forecasting application built for **Fundamentals 
 ```bash
 pip install -r requirements.txt
 python app.py
+```
+
+## Team & Roles
+- ROMERO, MARY ERLIANCHE B.: Data pipeline, lag feature formulation, dataset notes, and ethics/privacy analysis
+- MILAN, MIKAEL DIONEE : Tabular regression models, hyperparameter tuning, and metric evaluation (MAE, RMSE, R²)
+- SANTILLAN, FAITH ANGELA U.: Gradio interface (app.py), cost-saving advisories, visual assets, and Appendix D PDF report
