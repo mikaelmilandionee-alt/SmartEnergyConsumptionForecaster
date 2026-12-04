@@ -1,10 +1,10 @@
 # Smart Energy Consumption Forecaster
 
-An end-to-end machine learning forecasting application built for **Fundamentals of Artificial Intelligence (FUNDAI)** under **Topic #18: Smart Energy Consumption Forecaster**. It uses tabular regression with lag features (`lag_1h_kwh`, `lag_24h_kwh`), household/appliance attributes, and time-of-day context to predict hourly electricity usage (`kWh`), estimated cost in PHP (`₱11.50/kWh`), carbon footprint (`kg CO₂`), cost-saving tips, and privacy/surveillance risk notes through an interactive Gradio interface.
+An end-to-end machine learning forecasting application built for **Fundamentals of Artificial Intelligence (FUNDAI)** under **Topic #18: Smart Energy Consumption Forecaster**. It uses tabular regression with lag, rolling, and cyclical time features (`kwh_lag_1h`, `kwh_lag_3h`, `kwh_lag_24h`, `kwh_rolling_mean_6h`, `hour_sin`, `hour_cos`), facility/appliance inputs, and a chronological train-test split to forecast electricity usage (`kWh`), estimated cost in PHP (`PHP 11.50/kWh` default), apparent power (`kVA`) and forecast load (`kW`), cost-saving and load-shifting advisories, and privacy/surveillance risk notes through an interactive Gradio interface.
 
 ## Repository Structure
-- `SmartEnergyConsumptionForecaster.ipynb`: Master Google Colab notebook (synthetic/tabular dataset setup, lag feature pipeline, baseline & ensemble training/evaluation, and Gradio launch)
-- `app.py`: Standalone Gradio application script (`gr.Blocks` interface styled with a blue sidebar and clean cards)
+- `SmartEnergyConsumptionForecaster.ipynb`: Master Google Colab notebook (60-day hourly dataset setup, lag/rolling/cyclical feature engineering, chronological split, model training/tuning with `TimeSeriesSplit`, evaluation, and Gradio launch)
+- `app.py`: Standalone Gradio application script (`gr.Blocks` interface with `Overview & Demand`, `Cost & Load Advisory`, `Model Evaluation`, and `Ethics & Privacy` tabs and Plotly charts)
 - `requirements.txt`: Required Python packages
 - `data/`: Dataset notes, schema documentation, and reproducible sample/generator notes
 - `docs/`: Technical report draft/final following Appendix D and M1/M2 project documents
@@ -23,6 +23,6 @@ python app.py
 ```
 
 ## Team & Roles
-- ROMERO, MARY ERLIANCHE B.: Data pipeline, lag feature formulation, dataset notes, and ethics/privacy analysis
-- MILAN, MIKAEL DIONEE : Tabular regression models, hyperparameter tuning, and metric evaluation (MAE, RMSE, R²)
-- SANTILLAN, FAITH ANGELA U.: Gradio interface (app.py), cost-saving advisories, visual assets, and Appendix D PDF report
+- **ROMERO, MARY ERLIANCHE B.:** Data pipeline, lag/rolling/cyclical feature formulation, dataset notes (`data/README.md`), and ethics/privacy analysis.
+- **MILAN, MIKAEL DIONEE A.:** Tabular regression models, `TimeSeriesSplit` hyperparameter tuning, and metric evaluation (`MAE`, `RMSE`, `R²`).
+- **SANTILLAN, FAITH ANGELA U.:** Gradio interface (`app.py`), dependencies (`requirements.txt`), cost-saving advisories, visual assets (`assets/`), and Appendix D PDF report.
