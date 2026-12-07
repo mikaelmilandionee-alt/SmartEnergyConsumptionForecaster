@@ -1,6 +1,3 @@
-# FUNDAI Final Project Technical Report (Appendix D)
-**Topic #18: Smart Energy Consumption Forecaster**
-
 # Appendix D: Technical Project Proposal & Progress Report
 **Project Title:** Smart Energy Consumption Forecaster (Topic #18)  
 **Course:** FUNDAI 2026  
