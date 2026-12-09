@@ -1,28 +1,37 @@
 # Smart Energy Consumption Forecaster
 
-An end-to-end machine learning forecasting application built for **Fundamentals of Artificial Intelligence (FUNDAI)** under **Topic #18: Smart Energy Consumption Forecaster**. It uses tabular regression with lag, rolling, and cyclical time features (`kwh_lag_1h`, `kwh_lag_3h`, `kwh_lag_24h`, `kwh_rolling_mean_6h`, `hour_sin`, `hour_cos`), facility/appliance inputs, and a chronological train-test split to forecast electricity usage (`kWh`), estimated cost in PHP (`PHP 11.50/kWh` default), apparent power (`kVA`) and forecast load (`kW`), cost-saving and load-shifting advisories, and privacy/surveillance risk notes through an interactive Gradio interface.
+An end-to-end machine learning forecasting and energy management application built for Fundamentals of Artificial Intelligence (**FUNDAI 2026**) under **Topic #18: Smart Energy Consumption Forecaster** (`EMS Control - Energy Management`).
+
+The project synthesizes multi-facility hourly electricity data, builds leak-free per-facility lag, rolling, and cyclical features, evaluates tabular regression models with chronological `TimeSeriesSplit` cross-validation and a chronological hold-out split, and serves forecasts, demand curves, cost/load-shifting advisories, 24-hour CSV audit logs, account settings, and an ethical risk governance matrix through an interactive Gradio interface.
+
+## Team & Roles
+
+- **ROMERO, MARY ERLIANCHE B.:** Dataset synthesis and loading (`data/README.md`), per-facility lag/rolling/cyclical feature engineering, ethical and privacy risk analysis, and UI/workflow integration.
+- **MILAN, MIKAEL DIONEE A.:** Tabular regression candidates (`Ridge`, `RandomForestRegressor`, `MLPRegressor`), `GridSearchCV` with `TimeSeriesSplit`, cross-validation and hold-out evaluation (`MAE`, `RMSE`, `R2`), and permutation feature importance.
+- **SANTILLAN, FAITH ANGELA U.:** Gradio interface (`EMS Control`), operational thresholds and advisories, audit log export, dependencies (`requirements.txt`), and technical report draft (`docs/TECHNICAL_REPORT_DRAFT.md`).
 
 ## Repository Structure
-- `SmartEnergyConsumptionForecaster.ipynb`: Master Google Colab notebook (60-day hourly dataset setup, lag/rolling/cyclical feature engineering, chronological split, model training/tuning with `TimeSeriesSplit`, evaluation, and Gradio launch)
-- `app.py`: Standalone Gradio application script (`gr.Blocks` interface with `Overview & Demand`, `Cost & Load Advisory`, `Model Evaluation`, and `Ethics & Privacy` tabs and Plotly charts)
-- `requirements.txt`: Required Python packages
-- `data/`: Dataset notes, schema documentation, and reproducible sample/generator notes
-- `docs/`: Technical report draft/final following Appendix D and M1/M2 project documents
-- `assets/`: Architecture diagram, evaluation plots, and Gradio UI screenshots
+
+- `SmartEnergyConsumptionForecaster.ipynb`: Master 10-cell Google Colab notebook covering dataset loading/synthesis, per-facility feature engineering, chronological train/test split, `TimeSeriesSplit` model selection, and the full 6-module `EMS Control` Gradio app.
+- `app.py`: Standalone Python Gradio script aligned with the notebook's multi-facility forecasting, cross-validation selection, and `EMS Control` interface.
+- `requirements.txt`: Python dependencies required to run the notebook and standalone script.
+- `data/README.md`: Dataset schema, multi-facility synthesis parameters, feature engineering notes, and privacy considerations.
+- `data/sample_smart_energy.csv`: Small sample CSV file.
+- `docs/TECHNICAL_REPORT_DRAFT.md`: Technical report / Appendix D draft.
+- `assets/architecture_diagram.png`: System architecture visual asset.
+- `Project_Links.txt`: Repository and demo reference links.
 
 ## How to Run
+
 ### Option A: Google Colab (Master Workflow)
+
 1. Open `SmartEnergyConsumptionForecaster.ipynb` in Google Colab.
-2. Click **Runtime → Restart and run all** to run every cell end-to-end without errors.
-3. Use the generated Gradio link (inline or public `share=True` URL) to test live inputs.
+2. Run the cells in order (or select **Runtime -> Run all**) to load/synthesize data, engineer features, run `TimeSeriesSplit` cross-validation, and launch `EMS Control`.
+3. Use the displayed Gradio view to test filters, thresholds, reports, account profiles, and the user manual.
 
 ### Option B: Local / Script Execution (`app.py`)
+
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
-
-## Team & Roles
-- **ROMERO, MARY ERLIANCHE B.:** Data pipeline, lag/rolling/cyclical feature formulation, dataset notes (`data/README.md`), and ethics/privacy analysis.
-- **MILAN, MIKAEL DIONEE A.:** Tabular regression models, `TimeSeriesSplit` hyperparameter tuning, and metric evaluation (`MAE`, `RMSE`, `R²`).
-- **SANTILLAN, FAITH ANGELA U.:** Gradio interface (`app.py`), dependencies (`requirements.txt`), cost-saving advisories, visual assets (`assets/`), and Appendix D PDF report.
