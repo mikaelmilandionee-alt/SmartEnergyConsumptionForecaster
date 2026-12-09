@@ -1,0 +1,7 @@
+GitHub URL:
+
+https://github.com/mikaelmilandionee-alt/SmartEnergyConsumptionForecaster.git
+
+Demo URL:
+
+https://7860-m-s-use4b0-17ocbbis9nwv3-b.us-east4.prod.r.colab.dev/
